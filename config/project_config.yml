@@ -1,0 +1,45 @@
+# ============================================================================
+# FmdS DIA proteomics - configuration (single source of truth).
+# Contrast: Fmd (formamidase mutant / FmdS RNAi) vs Wt. Significance: BH
+# padj < 0.05, no log2FC cutoff. Every path is relative to the repository root.
+# ============================================================================
+design:
+  test_pattern: "^Fmd"     # FragPipe sample name matching this -> Fmd, else Wt
+
+thresholds:
+  padj: 0.05
+  min_valid_per_group: 2   # replicates needed: to keep a protein (>=1 group), for limma (both groups), for on/off
+  seed: 42                 # GSEA permutations
+
+enrichment:
+  min_gs: 5
+  max_gs: 500
+
+# Reference proteome the FragPipe searches used, and the annotation derived from it.
+reference:
+  name:         "Pb18"
+  organism:     "Paracoccidioides brasiliensis"
+  fasta:        "data/reference/Pb18_UP000001628.fasta"        # UniProt UP000001628
+  locus_prefix: "PADG_"
+  kegg_org:     "pbn"
+  go_source:    "data/reference/Pb18_proteome_Pbrasili.tsv"    # UniProt proteome export (GO BP, gene names)
+  go_gene_col:  "gene_id"                                      # locus-tag column in go_source
+  kegg_sets:    "data/reference/kegg_pb18.tsv"                 # pinned KEGG release (downloaded if missing)
+  go_bp_sets:   "data/reference/go_bp_pb18.tsv"                # built from go_source if missing
+  # Pb18 <-> Pb01 reciprocal-best-hit table: last-resort source of Pb18 locus tags
+  ortholog_table:     "data/reference/ortholog_PADG_PAAG.tsv"
+  ortholog_acc_col:   "pb18_uniprot"
+  ortholog_locus_col: "padg_id"
+
+# One FragPipe DIA search per experiment (3 Fmd vs 3 Wt each). Results go to
+# results/<experiment>/, the figure to figures/<figure>.{png,pdf,tiff}.
+experiments:
+  cells:                    # whole cells, formamidase mutant vs Wt, BHI
+    fragpipe_dir: "data/fragpipe/cells"
+    figure:       "fig1_cells"
+  vesicles:                 # extracellular vesicles, FmdS RNAi knockdown vs Wt
+    fragpipe_dir: "data/fragpipe/vesicles"
+    figure:       "fig2_vesicles"
+
+integration:                # cells x vesicles
+  figure: "fig3_integration"

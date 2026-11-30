@@ -1,0 +1,104 @@
+key	padg_id	display	module	provisional	in_figure	note
+Mep2	PADG_03809	Mep2	transporters	no	yes	RBH A. nidulans meaA (81 %); the only Amt in Pb18 (mepA/mepB have no separate orthologue)
+Gap1	PADG_08544	Gap1	transporters	no	yes	
+Ptr2	PADG_00993	Ptr2	transporters	no	yes	di/tripeptide transporter PTR2; reverse best hit A. nidulans AN3408 Ptr2 (71 %)
+Put4	PADG_03661	Put4	transporters	yes	yes	proline transporter; not the prnB orthologue (no RBH); reverse best hit A. nidulans AN1581 proline transporter (56 %)
+Can1	PADG_04615	Can1	transporters	no	yes	
+Dur3	PADG_06104	Dur3	transporters	yes	yes	SSS-family urea transporter; only weak similarity to A. nidulans ureA (23 % over 26 % of ureA), no RBH — CONFIRM
+Dal5	PADG_00958	Dal5	transporters	no	yes	
+Dal4	PADG_02165	Dal4	transporters	no	yes	
+CrnA	PADG_02809	CrnA	transporters	no	yes	RBH crnA (57 %); nrtB has no separate orthologue
+Put1	PADG_04419	Put1	proline / arginine	no	yes	RBH prnD (47 %)
+Put2	PADG_05085	Put2	proline / arginine	no	yes	co-orthologue of prnC with PADG_02901 (65 % each; 64 % to each other); PADG_02901 not drawn
+Car1	PADG_00637	Car1	proline / arginine	no	yes	RBH agaA (74 %)
+Car2	PADG_01328	Car2	proline / arginine	no	yes	ornithine aminotransferase (EC 2.6.1.13); RBH otaA (80 %)
+UreS	PADG_03871	UreS	urea	no	yes	RBH A. nidulans urease AN10079 (79 %)
+UreD	PADG_03445	UreD	urea	no	yes	RBH AN2144 (52 %)
+UreF	PADG_06257	UreF	urea	no	yes	RBH AN6573 (52 %)
+UreG	PADG_07010	UreG	urea	no	yes	RBH AN0232 (91 %)
+LamA	PADG_00734	LamA	amides / peptides	no	yes	was 'Dur1,2' in the urea module. RBH A. nidulans lamA (72 %, 99 % cover); urea-carboxylase-like (biotin carboxylase + carboxyltransferase) without the allophanate-hydrolase domain of yeast Dur1,2; next to lamB PADG_00735. Drawn as 2-pyrrolidinone -> GABA (reaction inferred from A. nidulans genetics)
+LamB	PADG_00735	LamB	amides / peptides	no	yes	RBH A. nidulans lamB (82 %); adjacent to lamA
+Uro1	PADG_00331	Uro1	ureides / purines	no	yes	RBH uaZ (71 %)
+HIUH	PADG_00621	HIUH	ureides / purines	no	yes	5-hydroxyisourate hydrolase; RBH A. nidulans AN2910 transthyretin-like HIU hydrolase (46 %)
+UraD	PADG_05636	UraD	ureides / purines	no	yes	OHCU decarboxylase (5-HIU -> OHCU -> allantoin); RBH A. nidulans AN0070 (59 %)
+Dal1	PADG_05126	Dal1	ureides / purines	no	yes	RBH A. nidulans AN4603 allantoinase (66 %)
+Dal2	PADG_00906	Dal2	ureides / purines	no	yes	RBH AN3104 allantoicase (62 %)
+Dal3	PADG_02493	Dal3	ureides / purines	no	yes	RBH AN1480 ureidoglycolate hydrolase (48 %)
+Dal7	PADG_04702	Dal7	ureides / purines	no	yes	malate synthase; RBH acuE (86 %)
+NiaD	PADG_02807	NiaD	nitrate	no	yes	RBH niaD (62 %)
+NirK	PADG_00088	NirK	nitrate	yes	yes	was 'NiiA'. Cu-containing nitrite reductase (NirK type, NO2- -> NO), not the siroheme NAD(P)H nitrite reductase. Pb18 has no niiA orthologue: no RBH and no TBLASTN hit to niiA outside annotated genes — analysis/orthology
+AmdS	PADG_01115	AmdS-like	amides / peptides	yes	yes	amidase EC 3.5.1.4; no strict amdS orthologue in Pb18 (amdS reverse best hit = gmdA); reverse best hit of PADG_01115 = A. nidulans AN2662 amidase (63 %)
+GmdA	PADG_03639	GmdA	amides / peptides	no	yes	general amidase; RBH gmdA (64 %); also the best Pb18 hit of amdS (42 %)
+FmdS	PADG_06490	FmdS	amides / peptides	no	yes	RBH fmdS (85 %)
+GGT	PADG_07986	γ-GT	amides / peptides	no	yes	
+Gln1	PADG_01536	Gln1	central hub	no	yes	RBH glnA (84 %)
+Gdh2	PADG_03825	Gdh2	central hub	no	yes	RBH A. nidulans NAD-GDH AN7451 (gdhB) (78 %)
+Gdh3	PADG_04516	Gdh3	central hub	no	yes	RBH gdhA (75 %)
+Glt1	PADG_02101	Glt1	central hub	no	yes	glutamate synthase [NADH] (GOGAT), EC 1.4.1.14; RBH AN5134 (86 %)
+Gls	PADG_00822	Gls	central hub	no	yes	glutaminase; RBH A. nidulans AN4901 (62 %)
+Gad_a	PADG_06319	Gad	GABA shunt	no	yes	glutamate decarboxylase; RBH A. nidulans AN5447 (75 %); capsule top
+Gad_b	PADG_00971	Gad	GABA shunt	no	yes	glutamate decarboxylase; RBH A. nidulans AN10619 (63 %); was 'Gad1'; capsule bottom
+Uga1	PADG_02214	Uga1	GABA shunt	no	yes	GABA aminotransferase, EC 2.6.1.19; RBH gatA (76 %)
+Uga2	PADG_03058	Uga2	GABA shunt	no	yes	succinate-semialdehyde dehydrogenase, EC 1.2.1.16; RBH A. nidulans AN3829 (80 %)
+Bat	PADG_04570	Bat	transamination	no	yes	branched-chain aminotransferase, EC 2.6.1.42; RBH A. nidulans AN4323 (75 %)
+Aat_a	PADG_01404	Aat	transamination	yes	yes	aspartate aminotransferase, EC 2.6.1.1; capsule top; compartment unknown; reverse best hit A. nidulans AN6048 (77 %), not RBH-tested
+Aat_b	PADG_01621	Aat	transamination	no	yes	aspartate aminotransferase; capsule middle; RBH A. nidulans AN1993 (83 %)
+Aat_c	PADG_03686	Aat	transamination	no	yes	aspartate aminotransferase; capsule bottom; RBH A. nidulans AN8709 (56 %)
+AreA	PADG_04633	AreA	regulators	no	yes	RBH areA (50 %)
+TamA	PADG_04137	TamA	regulators	no	yes	RBH tamA (52 %)
+NmrA	PADG_05736	NmrA	regulators	no	yes	RBH nmrA (68 %)
+MeaB	PADG_00825	MeaB	regulators	no	yes	RBH meaB (52 %)
+AreB	PADG_06931	AreB	regulators	no	yes	RBH areB (65 %)
+CrmA	PADG_02376	CrmA	regulators	no	yes	RBH kapK/exportin-1 (89 %)
+NirA	PADG_05597	NirA	regulators	no	yes	RBH nirA (56 %)
+GabA	PADG_02943	GabA	transporters	yes	no	GABA permease; not the gabA orthologue (no RBH); reverse best hit A. nidulans AN1061 GABA transporter (68 %)
+PurP	PADG_03223	PurP	ureides / purines	no	no	purine permease; RBH uapC (73 %); uapA has no separate orthologue
+XDH	PADG_01660	HxA	ureides / purines	no	no	xanthine dehydrogenase (A. nidulans hxA), EC 1.17.1.4; RBH hxA (73 %)
+Asp	PADG_03618	Asp	amides / peptides	yes	no	L-asparaginase
+Npr2	PADG_03864	Npr2	regulators	no	no	nitrogen permease regulator 2 (SEACIT/TORC1); TOR branch not drawn
+Npr3	PADG_01842	Npr3	regulators	no	no	nitrogen permease regulator 3 (SEACIT/TORC1); TOR branch not drawn
+CpcA	PADG_02970	CpcA	regulators	no	no	cross-pathway control; not drawn; RBH cpcA (47 %)
+TorA	PADG_00357	TorA	regulators	no	no	TOR kinase; not drawn
+XprG	PADG_00397	XprG	regulators	no	no	carbon/nitrogen starvation regulator; not drawn
+HapX	PADG_07492	HapX	regulators	no	no	iron regulator (cross-pathway); not drawn
+SreA	PADG_05497	SreA	regulators	no	no	iron regulator (cross-pathway); not drawn
+CreA	PADG_03236	CreA	regulators	no	no	carbon catabolite repressor; not drawn
+UaY	PADG_00727	UaY	regulators	no	no	purine-utilisation Zn2Cys6 activator; RBH uaY (62 %)
+AmdR	PADG_07645	AmdR	regulators	no	no	(= IntA) omega-amino acid / lactam / amide activator (amdS, gatA, gabA, lamA/B); RBH amdR (52 %)
+HxnR	PADG_06195	HxnR	regulators	no	no	nicotinate-catabolism activator; RBH hxnR (52 %); clustered with HxnS PADG_06197
+AmdA	PADG_02228	AmdA	regulators	no	no	amdS regulator; RBH amdA (68 %)
+AmdX	PADG_05688	AmdX	regulators	no	no	amdS regulator; RBH amdX (55 %)
+RhbA	PADG_05898	RhbA	regulators	no	no	Rheb GTPase (TOR branch); RBH A. fumigatus rhbA (82 %)
+TapA	PADG_05566	TapA	regulators	no	no	Tap42 homologue (TOR branch); RBH tapA (57 %)
+SitA	PADG_05082	SitA	regulators	no	no	Sit4-type phosphatase (TOR branch); RBH A. fumigatus sitA (81 %)
+Iml1	PADG_05447	Iml1	regulators	yes	no	SEACIT subunit with Npr2/Npr3; from Pb18 annotation, not RBH-tested
+CpcC	PADG_02209	CpcC	regulators	yes	no	Gcn2 kinase; NCBI ortholog of A. fumigatus cpcC (config/afumigatus_pb18_orthologs.tsv), not RBH-tested
+Ptr2_b	PADG_05728	Ptr2-like	transporters	yes	no	POT peptide transporter; reverse best hit A. nidulans AN8903 (63 %)
+Opt_a	PADG_04149	Opt	transporters	yes	no	OPT oligopeptide transporter (annotation)
+Opt_b	PADG_00882	Opt	transporters	yes	no	OPT oligopeptide transporter (annotation)
+Uga4	PADG_01364	Uga4-like	transporters	yes	no	amino acid permease (curated Uga4); reverse best hit A. nidulans AN5968 (72 %)
+AzgA	PADG_00696	AzgA	ureides / purines	no	no	adenine/guanine permease; RBH azgA (66 %)
+FcyB	PADG_07587	FcyB	ureides / purines	no	no	purine-cytosine permease; RBH fcyB (51 %)
+FurD	PADG_01154	FurD	ureides / purines	no	no	uracil permease; RBH furD (66 %)
+HxnS	PADG_06197	HxnS	ureides / purines	no	no	purine hydroxylase II / nicotinate hydroxylase; RBH hxnS (62 %)
+GuaD	PADG_00209	GuaD	ureides / purines	yes	no	guanine deaminase (annotation)
+HxB	PADG_03145	HxB	MoCo	no	no	MoCo sulfurase (needed by HxA, HxnS); RBH hxB (58 %)
+CnxABC	PADG_06595	CnxABC	MoCo	no	no	MoCo biosynthesis; RBH A. nidulans AN0947 (65 %)
+CnxE	PADG_03390	CnxE	MoCo	no	no	MoCo biosynthesis (gephyrin-like); RBH AN3778 (70 %)
+CnxF	PADG_08015	CnxF	MoCo	no	no	MoCo biosynthesis (Uba4-like); RBH cnxF (56 %)
+CnxG	PADG_04355	CnxG	MoCo	no	no	MPT synthase small subunit; RBH cnxG (60 %)
+CnxH	PADG_01126	CnxH	MoCo	no	no	MPT synthase large subunit; RBH cnxH (57 %)
+NR2	PADG_03269	NR-like	nitrate	yes	no	second nitrate-reductase-like protein; not the niaD orthologue; reverse best hit A. nidulans AN8449 (53 %)
+Put2_b	PADG_02901	Put2	proline / arginine	no	no	second P5C dehydrogenase; co-orthologue of prnC with PADG_05085
+Gad_c	PADG_11803	Gad	GABA shunt	no	no	third glutamate decarboxylase; reciprocal paralogue of AN5447 (42 %)
+AlaA	PADG_08508	AlaA	transamination	no	no	alanine aminotransferase; RBH A. nidulans AN1923 (75 %)
+Aro8	PADG_07646	Aro8/9-like	transamination	yes	no	aromatic aminotransferase (annotation)
+Agx1	PADG_03020	Agx1-like	transamination	yes	no	alanine-glyoxylate aminotransferase (annotation)
+Bat_b	PADG_08045	Bat	transamination	yes	no	second branched-chain aminotransferase (annotation)
+Gls_b	PADG_05198	Gls	central hub	yes	no	second glutaminase, EC 3.5.1.2 (annotation)
+Oxp1	PADG_05191	Oxp1	amides / peptides	yes	no	5-oxoprolinase (gamma-glutamyl cycle; closes the gamma-GT loop) (annotation)
+Asp_b	PADG_05539	Asp	amides / peptides	yes	no	asparaginase (annotation)
+Asp_c	PADG_05733	Asp	amides / peptides	yes	no	asparaginase EC 3.5.1.1 (annotation)
+Cyn1	PADG_01061	Cyn1	other	no	no	cyanase; RBH cyn1 (78 %)
+Alp1	PADG_07910	Alp1	proteases	no	no	subtilisin-like protease; RBH alp1 (45 %)
+Lap1	PADG_08639	Lap1	proteases	no	no	leucine aminopeptidase; RBH lap1 (58 %)

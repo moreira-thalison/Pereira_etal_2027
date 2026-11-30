@@ -1,0 +1,32 @@
+# ---- OS / editor -------------------------------------------------------------
+.DS_Store
+._*
+.Spotlight-V100
+.Trashes
+Thumbs.db
+
+# ---- R / RStudio -------------------------------------------------------------
+.Rhistory
+.RData
+.Rapp.history
+.Rproj.user/
+Rplots.pdf
+
+# ---- Claude Code local settings ----------------------------------------------
+.claude/
+
+# ---- LaTeX build files (keep .tex and the compiled .pdf) ----------------------
+*.aux
+*.log
+*.out
+*.synctex.gz
+*.fdb_latexmk
+*.fls
+*.toc
+# ---- General files -----------------------------------------------------------
+./manuscript/
+./figures/
+./results/ 
+
+# ---- TIFF panels: rebuilt from the PNG by pipeline/scripts/03_fig1_fig2_panels.R
+*.tiff
