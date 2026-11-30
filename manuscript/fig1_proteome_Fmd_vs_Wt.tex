@@ -6,6 +6,7 @@
 %   Figure 1  cellular proteome   (figures/fig1_cells.pdf)
 %   Figure 2  EV proteome         (figures/fig2_vesicles.pdf)
 %   Figure 3  cells x EV          (figures/fig3_integration.pdf)
+%   Figure S1 EV characterisation by NTA (figures/figS1_ev_nta.pdf)
 %
 % Compile (from manuscript/):  pdflatex fig1_proteome_Fmd_vs_Wt.tex
 % Figures are read from ../figures/ (see \graphicspath).
@@ -14,7 +15,8 @@
 % >>> PLACEHOLDERS TO COMPLETE: \todo{...} (missing information) and
 %     \suggest{...} (proposed text to confirm) are printed in blue, in the PDF
 %     and in the .docx: instrument, LC gradient, DIA scheme, FragPipe version +
-%     search settings, EV isolation protocol, RNAi construct, STRING version.
+%     search settings, EV isolation protocol, RNAi construct, STRING version,
+%     NTA instrument model and diluent.
 % =====================================================================
 \documentclass[11pt]{article}
 
@@ -321,13 +323,37 @@ terms.
 % type; the network was drawn with \textsf{ggraph}~2.2.2 and \textsf{ggforce}~0.5.0
 % using a stress-majorisation layout.
 
+\paragraph{EV characterisation by nanoparticle tracking analysis (Fig.~\ref{fig:nta}).}
+EVs from three independent preparations per strain (Wt and FmdS RNAi) were
+resuspended in 0.5~mL and diluted for nanoparticle tracking analysis (NTA): Wt
+1:\num{10000}; Fmd 1:\num{2000}, 1:500 and 1:500.
+\todo{NTA diluent; confirm whether these are the EV preparations analysed by DIA-MS.}
+Each preparation was recorded as three 60-s videos (\num{1118} frames at
+18.6~frames~s$^{-1}$) on a NanoSight \todo{instrument model} with an sCMOS camera
+and a green laser, and analysed with NTA~3.4 (build~3.4.4; camera level~15,
+detection threshold~8, syringe-pump speed~50, 18.3--19.7\,\textdegree C). The
+software flagged vibration in 6 of the 18 videos; all videos were kept. The
+exports did not record the dilution, so stock concentrations were recomputed from
+the in-cuvette concentrations and the dilution of each preparation. One Fmd
+preparation was measured at 1:500 according to the laboratory record, although its
+file name gives 1:\num{2000}; the recorded dilution was used. Each preparation was
+summarised as the mean of its three videos and treated as the biological replicate
+($n=3$ per strain). Stock concentrations were compared with a Welch $t$-test on
+$\log_{10}$ values and are reported as the Fmd/Wt geometric-mean ratio with its 95\%
+confidence interval. The mode, mean, D10, D50 and D90 of the number-weighted size
+distribution were compared with Welch $t$-tests, with BH correction across the five
+statistics. EVs per cell were calculated as the particles recovered (stock
+concentration $\times$ 0.5~mL) divided by the number of cells the EVs were isolated
+from; cells were counted for Wt only.
+
 \paragraph{Figure assembly and reproducibility.}
 All panels were generated in \textsf{R}~4.5.2 from the processed data with
 \textsf{ggplot2}~4.0.2 and \textsf{ComplexHeatmap}, and assembled into the
 composite figures with \textsf{cowplot} and \textsf{magick}. Figures~1 and 2 are
 reproduced by \texttt{scripts/03\_fig1\_fig2\_panels.R} and Figure~3 by
 \texttt{scripts/04\_fig3\_integration.R}; \texttt{scripts/run\_all.R}
-runs the whole chain.
+runs the whole chain. Supplementary Figure~\ref{fig:nta} is reproduced by
+\texttt{scripts/05\_figS1\_ev\_nta.R} from the NTA exports.
 
 % =====================================================================
 %  RESULTS
@@ -385,6 +411,28 @@ and NAD-dependent glutamate dehydrogenase Gdh2 ($+0.38$). UraD was quantified in
 one Wt and two Fmd replicates (\emph{partial 1/2}). The other ten quantified
 members, including UreG, Uro1, Dal1, Dal2, glutaminase Gls and the GABA-shunt
 enzymes Uga1 and Uga2, did not change significantly.
+
+\subsection*{EV yield and size (Fig.~\ref{fig:nta})}
+
+EV preparations from the FmdS RNAi strain contained far fewer particles than those
+from Wt. Stock concentrations were 1.5, 2.0 and \num{3.0e13}~particles~mL$^{-1}$ for
+the three Wt preparations and \num{7.3e11}, \num{1.9e11} and
+\num{8.5e11}~particles~mL$^{-1}$ for Fmd, a geometric-mean ratio Fmd/Wt of 0.023
+(95\% CI 0.0039--0.14; Welch $t$ on $\log_{10}$, $p=0.008$), about 43-fold lower
+(Fig.~\ref{fig:nta}C). Resuspended in 0.5~mL, the Wt preparations yielded 7.7, 9.8
+and \num{14.8e12} particles and the Fmd preparations 3.6, 0.94 and
+\num{4.2e11}. Fmd R1 and R2 were recorded at 18--23 particles per frame, against
+72--165 for the other four preparations. Wt EVs were isolated from 3.2, 3.0 and
+\num{4.5e10} cells, which gives 243, 322 and 330 EVs per cell (mean 299). Fmd cells
+were not counted, so EVs per cell cannot be compared between strains: to match the
+Wt yield per cell, the Fmd cultures would have contained 0.3--\num{1.4e9} cells.
+
+Particle size did not differ between strains. The size distributions overlapped and
+peaked at similar diameters (Fig.~\ref{fig:nta}A,B): the modal diameter was
+$133\pm6$~nm in Wt and $131\pm8$~nm in Fmd (mean $\pm$ SD; $\padj=0.67$). Mean
+diameter (149 vs 163~nm), D10 (110 vs 116~nm), D50 (138 vs 142~nm) and D90 (184 vs
+222~nm) were larger in Fmd, but none of the differences was significant after BH
+correction ($\padj$ 0.18--0.32; Fig.~\ref{fig:nta}D).
 
 \subsection*{The EV proteome of the FmdS RNAi strain (Fig.~\ref{fig:ev})}
 
@@ -531,5 +579,38 @@ mitochondrial matrix (2.25) had too few quantified members in cells to be tested
 The one GO term significant in cells but not in EVs, hydrogen peroxide catabolic
 process (cells NES $-1.97$, $\padj=\num{7.2e-3}$; EVs $-0.70$, not significant),
 is not among the terms shown.
+
+% =====================================================================
+%  SUPPLEMENTARY FIGURE S1  EV characterisation by NTA
+% =====================================================================
+\clearpage
+\section*{Supplementary figures}
+\setcounter{figure}{0}
+\renewcommand{\thefigure}{S\arabic{figure}}
+
+\begin{figure}[h!]
+  \centering
+  \includegraphics[width=\textwidth,height=0.55\textheight,keepaspectratio]%
+    {figS1_ev_nta.pdf}
+  \caption{\textbf{Nanoparticle tracking analysis of extracellular vesicles (EVs)
+    from \pb{} Pb18 FmdS RNAi knockdown (Fmd) and wild type (Wt).}
+    EVs from three independent preparations per strain were measured by NTA, with
+    three videos per preparation; each preparation is the mean of its videos, and
+    concentrations are corrected for the dilution of each preparation.
+    \textbf{(A)}~Number-weighted size distribution, as the percentage of particles
+    per 1-nm bin. Thin lines are individual preparations; thick lines and ribbons are
+    the mean $\pm$ SE ($n=3$ per strain).
+    \textbf{(B)}~Dilution-corrected size distribution
+    (particles~mL$^{-1}$~nm$^{-1}$), drawn as in A.
+    \textbf{(C)}~EV stock concentration (particles~mL$^{-1}$, log scale). Filled
+    circles are preparations, open circles individual videos, and horizontal bars
+    geometric means. The label gives the Fmd/Wt geometric-mean ratio with its 95\%
+    confidence interval and the Welch $t$-test on $\log_{10}$ concentration.
+    \textbf{(D)}~Size statistics per preparation: mode, mean, and the 10th, 50th and
+    90th percentiles (D10, D50, D90) of the number-weighted distribution. Points are
+    preparations and bars the mean $\pm$ SD; $\padj$ is from Welch $t$-tests with BH
+    correction across the five statistics.}
+  \label{fig:nta}
+\end{figure}
 
 \end{document}

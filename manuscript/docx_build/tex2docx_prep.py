@@ -61,15 +61,28 @@ body = "\n".join(out)
 body = unwrap(body, "todo", lambda x: r"\textbf{" + BLUE_ON + "[TODO: " + " ".join(x.split()) + "]" + BLUE_OFF + "}")
 body = unwrap(body, "suggest", lambda x: BLUE_ON + x + BLUE_OFF)
 
-# figure refs and PNG panels
-refs = {"fig:cells": "1", "fig:ev": "2", "fig:integ": "3"}
+# figure numbers follow the order of the figure environments; those after
+# \section*{Supplementary ...} are S1, S2, ... Each caption gets its "Figure N." prefix.
+supp_at = body.find(r"\section*{Supplementary")
+refs, count = {}, {"main": 0, "supp": 0}
+def number_figure(m):
+    kind = "supp" if 0 <= supp_at < m.start() else "main"
+    count[kind] += 1
+    num = ("S" if kind == "supp" else "") + str(count[kind])
+    lab = re.search(r"\\label\{([^}]*)\}", m.group(0))
+    if lab:
+        refs[lab.group(1)] = num
+    return m.group(0).replace(r"\caption{", r"\caption{\textbf{Figure %s.} " % num, 1)
+body = re.sub(r"\\begin\{figure\}.*?\\end\{figure\}", number_figure, body, flags=re.S)
 body = re.sub(r"\\ref\{(fig:\w+)\}", lambda m: refs[m.group(1)], body)
+# LaTeX-only layout commands of the supplementary section
+body = re.sub(r"\\setcounter\{figure\}\{0\}|\\renewcommand\{\\thefigure\}\{S\\arabic\{figure\}\}|\\clearpage", "", body)
 def img(m):                                  # figures/<name>.pdf -> figures/<name>.png
     name = Path(m.group(1).strip())
     png = root / "figures" / name.with_suffix(".png")
     if not png.exists():
         sys.exit(f"tex2docx_prep: no PNG for {name}: {png}")
-    w = "1.0" if name.stem == "fig3_integration" else "0.85"   # landscape Fig. 3 uses the full width
+    w = "1.0" if name.stem in ("fig3_integration", "figS1_ev_nta") else "0.85"   # landscape figures use the full width
     return r"\includegraphics[width=%s\textwidth]{%s}" % (w, png)
 body = re.sub(r"\\includegraphics\[[^\]]*\]%?\s*\{([^}]*)\}", img, body)
 
@@ -113,9 +126,7 @@ body = re.sub(r"(?<!\\)\$([^$]+)\$", math, body)
 # run-in paragraph headings, TODO placeholders
 body = re.sub(r"\\paragraph\{((?:[^{}]|\{[^{}]*\})*)\}\s*", r"\\textbf{\1} ", body)
 body = re.sub(r"\\TODO\{([^}]*)\}", lambda m: r"\textbf{" + BLUE_ON + "[" + m.group(1) + "]" + BLUE_OFF + "}", body)
-body = body.replace(r"\centering", "")
-_n = iter(range(1, 10))
-body = re.sub(r"\\caption\{", lambda m: r"\caption{\textbf{Figure %d.} " % next(_n), body)
+body = re.sub(r"\\textdegree\s*", "°", body.replace(r"\centering", ""))   # LaTeX eats the space after \textdegree
 
 title = (r"\title{Proteomic response of \textit{Paracoccidioides brasiliensis} Pb18 to "
          r"formamidase loss: cells, extracellular vesicles and their integration}"

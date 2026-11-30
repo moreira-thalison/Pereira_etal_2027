@@ -1,5 +1,5 @@
 # ============================================================================
-# FmdS DIA proteomics - configuration (single source of truth).
+# FmdS label-free proteomics (cells DIA, vesicles DDA) - configuration (single source of truth).
 # Contrast: Fmd (formamidase mutant / FmdS RNAi) vs Wt. Significance: BH
 # padj < 0.05, no log2FC cutoff. Every path is relative to the repository root.
 # ============================================================================
@@ -31,7 +31,7 @@ reference:
   ortholog_acc_col:   "pb18_uniprot"
   ortholog_locus_col: "padg_id"
 
-# One FragPipe DIA search per experiment (3 Fmd vs 3 Wt each). Results go to
+# One FragPipe search per experiment (cells DIA, vesicles DDA; 3 Fmd vs 3 Wt each). Results go to
 # results/<experiment>/, the figure to figures/<figure>.{png,pdf,tiff}.
 experiments:
   cells:                    # whole cells, formamidase mutant vs Wt, BHI
@@ -43,3 +43,8 @@ experiments:
 
 integration:                # cells x vesicles
   figure: "fig3_integration"
+
+nta:                        # EV characterisation by NTA (Supplementary Fig. S1)
+  dir:         "data/nta"                        # NanoSight NTA 3.4 *ExperimentSummary.csv exports in WT/ and FMD/
+  prep_counts: "data/nta/ev_prep_counts.tsv"     # cells, resuspension volume, dilution corrections per EV prep
+  figure:      "figS1_ev_nta"

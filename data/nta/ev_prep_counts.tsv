@@ -1,0 +1,7 @@
+sample	condition	replicate	dilution	cells	resuspension_volume_ml	notes
+Wt R1	Wt	1	10000	3.18e10	0.5	Quantificação EVs -Pb18.pdf: 7.75e12 particles, 243.71 per cell
+Wt R2	Wt	2	10000	3.03e10	0.5	Quantificação EVs -Pb18.pdf: 9.75e12 particles, 321.78 per cell
+Wt R3	Wt	3	10000	4.485e10	0.5	Quantificação EVs -Pb18.pdf: 14.8e12 particles, 329.98 per cell
+Fmd R1	Fmd	1	2000		0.5	cells not counted
+Fmd R2	Fmd	2	500		0.5	cells not counted
+Fmd R3	Fmd	3	500		0.5	cells not counted; measured at 500x (Quantificação EVs -Pb18.pdf); the NTA file name "2000x" is wrong

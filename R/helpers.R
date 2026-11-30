@@ -1,5 +1,5 @@
 # ============================================================================
-# helpers.R — shared code for the FmdS DIA proteomics figure pipeline.
+# helpers.R — shared code for the FmdS label-free proteomics figure pipeline (cells DIA, vesicles DDA).
 # Sourced by every script in scripts/.
 #
 # Method (locked): VSN normalisation, NO imputation. limma moderated t (control =
@@ -104,7 +104,7 @@ build_analysis <- function(cfg, exp) {
   PADJ <- cfg$thresholds$padj
   mv   <- cfg$thresholds$min_valid_per_group
 
-  # --- import FragPipe DIA (MaxLFQ); condition from the sample name ---------
+  # --- import FragPipe (MaxLFQ); condition from the sample name --------------
   RD  <- abspath(cfg$experiments[[exp]]$fragpipe_dir)
   ann <- fread(file.path(RD, "experiment_annotation.tsv"), sep = "\t")
   ann[, condition := fifelse(is_test(cfg, sample_name), TEST, CTRL)]
